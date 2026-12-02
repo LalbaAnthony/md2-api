@@ -12,6 +12,7 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import {
   API_VERSION_PREFIX,
   CONVERSION_QUEUE_FACTOR,
+  CORS_EXPOSED_HEADERS,
   LOG_REDACTION_PATHS,
   MARKDOWN_CONTENT_TYPES,
   REQUEST_ID_HEADER,
@@ -176,9 +177,12 @@ export const buildServer = async (
   await app.register(helmet, { contentSecurityPolicy: config.NODE_ENV === "production" });
 
   if (config.NODE_ENV !== "production") {
-    await app.register(cors, { origin: true });
+    await app.register(cors, { origin: true, exposedHeaders: [...CORS_EXPOSED_HEADERS] });
   } else if (config.CORS_ORIGINS.length > 0) {
-    await app.register(cors, { origin: [...config.CORS_ORIGINS] });
+    await app.register(cors, {
+      origin: [...config.CORS_ORIGINS],
+      exposedHeaders: [...CORS_EXPOSED_HEADERS],
+    });
   }
 
   if (config.NODE_ENV === "production") {

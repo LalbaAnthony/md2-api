@@ -56,6 +56,7 @@ over the front matter, field by field.
 | ----------------------- | --------------------------------------- |
 | `Content-Type`          | the media type the backend declares     |
 | `Content-Disposition`   | `attachment`, with the sanitised name   |
+| `X-Request-Id`          | the request identifier, on every answer |
 | `X-Convert-Ms`          | the total conversion time               |
 | `X-Output-Format`       | the format that was used                |
 | `X-Conversion-Warnings` | how many warnings the conversion raised |
@@ -128,6 +129,28 @@ budget the answer is `429 RATE_LIMITED` with `Retry-After`, sent before the body
 Behind a reverse proxy, `TRUST_PROXY` names the proxy addresses whose `X-Forwarded-For` is
 believed; without it every request behind the proxy shares one budget. See
 `docs/adr/0010-rate-limiting.md`.
+
+## Cross-origin requests
+
+In production, only the origins listed in `CORS_ORIGINS` are allowed, and none when it is empty. Outside production, any origin is allowed and `CORS_ORIGINS` is not read.
+
+A response to an allowed origin carries `Access-Control-Allow-Origin`, error responses included: `4xx`, `5xx`, and the `429` and `503` sent before the body is read. `Access-Control-Expose-Headers` lists the headers a browser page may read beyond the CORS-safelisted ones:
+
+| Header                  | Present                                          |
+| ----------------------- | ------------------------------------------------ |
+| `Content-Disposition`   | on a converted document                          |
+| `X-Request-Id`          | on every answer                                  |
+| `X-Convert-Ms`          | on a converted document                          |
+| `X-Output-Format`       | on a converted document                          |
+| `X-Conversion-Warnings` | on a converted document                          |
+| `Retry-After`           | on `429` and `503`                               |
+| `RateLimit-Limit`       | on limited routes, while rate limiting is active |
+| `RateLimit-Remaining`   | on limited routes, while rate limiting is active |
+| `RateLimit-Reset`       | on limited routes, while rate limiting is active |
+
+The list is static: it does not depend on `RATE_LIMIT_ENABLED`.
+
+A preflight `OPTIONS` request is answered with `204` before the rate limiter and the conversion queue: it is never counted against a budget and never takes a queue slot. No credentials are accepted: no `Access-Control-Allow-Credentials` header, no cookie, no authentication.
 
 ## Strict mode
 

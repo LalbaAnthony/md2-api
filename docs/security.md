@@ -6,20 +6,21 @@ Every row names where the mitigation lives and the test that holds it in place. 
 
 ## The surface
 
-| Vector                        | Mitigation                                                                                                         | Held by                                                      |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| Large markdown                | Fastify `bodyLimit` set to `MAX_MARKDOWN_BYTES`, and the byte length checked again before parsing, answering 413   | `oversized markdown`                                         |
-| Pathological nesting          | depth counted during flattening, `NESTING_TOO_DEEP` at 422 beyond `MAX_NESTING_DEPTH`                              | `pathological nesting`, `tests/unit/normalize-lists.test.ts` |
-| Raw HTML                      | every `html` node refused, `ALLOW_RAW_HTML` locked to false and refused by `loadConfig` when set                   | `raw HTML`                                                   |
-| Server side request forgery   | remote fetching off by default, and section 12.2 in full when on                                                   | `remote images`, `tests/unit/image-fetch.test.ts`            |
-| Path traversal                | `path.resolve` then a prefix check under `ASSETS_DIR`, with `ALLOW_LOCAL_IMAGES` false by default                  | `path traversal`, `tests/unit/normalize-images.test.ts`      |
-| XML injection                 | every value escaped by the serialiser, no string concatenation into the document                                   | `XML injection`, the golden corpus `special-chars-xml.md`    |
-| Header injection by file name | the request schema refuses anything outside `[\w\-. ]`, and the accepted name is sanitised again before the header | `header injection through the file name`                     |
-| Decompression bomb            | `MAX_IMAGE_BYTES` and `MAX_IMAGE_PIXELS` enforced on the metadata, before any full decode                          | `image bounds`, `tests/unit/normalize-images.test.ts`        |
-| Processor exhaustion          | the semaphore and its bounded queue, `CONVERT_TIMEOUT_MS`, and `under-pressure` in production                      | `processor exhaustion`, `tests/unit/concurrency.test.ts`     |
-| Request flooding by a client  | two budgets per client address and window, answered 429 before the body is read (ADR 0010)                         | `tests/contract/rate-limit.test.ts`                          |
-| Hostile front matter          | known keys only, everything else lands in `custom` as a string truncated to 500 characters                         | `hostile front matter`                                       |
-| Hostile theme extension       | each backend validates its own slice, unknown keys refused, invalid built in theme stops the start                 | `tests/unit/theme-registry.test.ts`                          |
+| Vector                        | Mitigation                                                                                                                              | Held by                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Large markdown                | Fastify `bodyLimit` set to `MAX_MARKDOWN_BYTES`, and the byte length checked again before parsing, answering 413                        | `oversized markdown`                                         |
+| Pathological nesting          | depth counted during flattening, `NESTING_TOO_DEEP` at 422 beyond `MAX_NESTING_DEPTH`                                                   | `pathological nesting`, `tests/unit/normalize-lists.test.ts` |
+| Raw HTML                      | every `html` node refused, `ALLOW_RAW_HTML` locked to false and refused by `loadConfig` when set                                        | `raw HTML`                                                   |
+| Server side request forgery   | remote fetching off by default, and section 12.2 in full when on                                                                        | `remote images`, `tests/unit/image-fetch.test.ts`            |
+| Path traversal                | `path.resolve` then a prefix check under `ASSETS_DIR`, with `ALLOW_LOCAL_IMAGES` false by default                                       | `path traversal`, `tests/unit/normalize-images.test.ts`      |
+| XML injection                 | every value escaped by the serialiser, no string concatenation into the document                                                        | `XML injection`, the golden corpus `special-chars-xml.md`    |
+| Header injection by file name | the request schema refuses anything outside `[\w\-. ]`, and the accepted name is sanitised again before the header                      | `header injection through the file name`                     |
+| Decompression bomb            | `MAX_IMAGE_BYTES` and `MAX_IMAGE_PIXELS` enforced on the metadata, before any full decode                                               | `image bounds`, `tests/unit/normalize-images.test.ts`        |
+| Processor exhaustion          | the semaphore and its bounded queue, `CONVERT_TIMEOUT_MS`, and `under-pressure` in production                                           | `processor exhaustion`, `tests/unit/concurrency.test.ts`     |
+| Request flooding by a client  | two budgets per client address and window, answered 429 before the body is read (ADR 0010)                                              | `tests/contract/rate-limit.test.ts`                          |
+| Cross-origin reads            | CORS off in production unless `CORS_ORIGINS` lists the origin, no credentials, preflight answered before the rate limiter and the queue | `tests/contract/cors.test.ts`                                |
+| Hostile front matter          | known keys only, everything else lands in `custom` as a string truncated to 500 characters                                              | `hostile front matter`                                       |
+| Hostile theme extension       | each backend validates its own slice, unknown keys refused, invalid built in theme stops the start                                      | `tests/unit/theme-registry.test.ts`                          |
 
 ## Remote images
 

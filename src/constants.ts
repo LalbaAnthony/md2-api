@@ -11,6 +11,18 @@ export const UNDER_PRESSURE_RETRY_AFTER_SECONDS = 5;
 
 export const API_VERSION_PREFIX = "/v1";
 
+export const CORS_EXPOSED_HEADERS: readonly string[] = [
+  "Content-Disposition",
+  RESPONSE_REQUEST_ID_HEADER,
+  "X-Convert-Ms",
+  "X-Output-Format",
+  "X-Conversion-Warnings",
+  "Retry-After",
+  "RateLimit-Limit",
+  "RateLimit-Remaining",
+  "RateLimit-Reset",
+];
+
 export const SERVER_PORT = 3000;
 export const SERVER_HOST = "0.0.0.0";
 

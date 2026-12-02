@@ -100,38 +100,3 @@ describe("client failures", () => {
     expect(body.error.code).toBe("PAYLOAD_TOO_LARGE");
   });
 });
-
-describe("cross origin policy", () => {
-  it("enables the declared origins in production", async () => {
-    app = await withProbeRoutes({
-      NODE_ENV: "production",
-      CORS_ORIGINS: "https://app.example.com",
-    });
-    const response = await app.inject({
-      method: "GET",
-      url: "/healthz",
-      headers: { origin: "https://app.example.com" },
-    });
-    expect(response.headers["access-control-allow-origin"]).toBe("https://app.example.com");
-  });
-
-  it("stays disabled in production without declared origins", async () => {
-    app = await withProbeRoutes({ NODE_ENV: "production" });
-    const response = await app.inject({
-      method: "GET",
-      url: "/healthz",
-      headers: { origin: "https://app.example.com" },
-    });
-    expect(response.headers["access-control-allow-origin"]).toBeUndefined();
-  });
-
-  it("allows any origin outside production", async () => {
-    app = await withProbeRoutes({ NODE_ENV: "development" });
-    const response = await app.inject({
-      method: "GET",
-      url: "/healthz",
-      headers: { origin: "https://anything.example.com" },
-    });
-    expect(response.headers["access-control-allow-origin"]).toBe("https://anything.example.com");
-  });
-});

@@ -9,11 +9,11 @@ for development and tests.
 
 MD2 is made of three sibling repositories, always side by side in the same parent directory:
 
-| Repository    | Role                                                                                           |
-| ------------- | ---------------------------------------------------------------------------------------------- |
-| `md2-api`     | this repository, the API                                                                       |
-| `md2-front`   | the frontend                                                                                   |
-| `md2-project` | project configuration and management; `api/specifications.md` is the binding API spec (French) |
+| Repository    | Role                                                                                                                                                                                           |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `md2-api`     | this repository, the API                                                                                                                                                                       |
+| `md2-front`   | the frontend                                                                                                                                                                                   |
+| `md2-project` | project configuration and management; `api/specifications.md` is the binding API spec; `front/specifications.md` is the binding frontend spec, its section 1 lists what the API owes the front |
 
 ## Tech stack
 
@@ -177,24 +177,24 @@ Enforced by ESLint, `tests/unit/architecture.test.ts`, and git hooks:
 
 Source: `.env.example` (dev), `.env.prod.example` (prod). All validated in `src/config.ts`.
 
-| Variable                                                                                   | Notes                                                     |
-| ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| `NODE_ENV`                                                                                 | `development` / `test` / `production`                     |
-| `PORT`, `DEBUG_PORT`                                                                       | host ports for Compose only; app always listens on 3000   |
-| `LOG_LEVEL`                                                                                | defaults `debug` (dev) / `info` (prod)                    |
-| `THEMES_DIR`, `ASSETS_DIR`, `DEFAULT_THEME`                                                | `./themes`, `./assets`, `default`                         |
-| `DEFAULT_FORMAT`, `ENABLED_FORMATS`                                                        | default must be in the enabled list                       |
-| `MAX_MARKDOWN_BYTES`, `MAX_CONCURRENCY`, `CONVERT_TIMEOUT_MS`, `MAX_NESTING_DEPTH`         | limits                                                    |
-| `ALLOW_REMOTE_IMAGES`, `IMAGE_ALLOWLIST`, `ALLOW_LOCAL_IMAGES`                             | image sources, off by default                             |
-| `MAX_IMAGE_BYTES`, `MAX_IMAGE_PIXELS`, `MAX_IMAGES_PER_DOCUMENT`, `IMAGE_FETCH_TIMEOUT_MS` | image limits                                              |
-| `STRICT`                                                                                   | defaults to `!production`; strict turns warnings into 422 |
-| `ALLOW_RAW_HTML`                                                                           | must be `false`, startup fails otherwise                  |
-| `ENABLE_PREVIEW`, `ENABLE_THEME_WATCH`, `ENABLE_SWAGGER_UI`                                | preview and watch forbidden in production                 |
-| `CORS_ORIGINS`                                                                             | comma separated                                           |
-| `TRUST_PROXY`                                                                              | proxy IPs/CIDRs/presets for `X-Forwarded-For`, empty=none |
-| `RATE_LIMIT_ENABLED`, `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX`, `RATE_LIMIT_CONVERT_MAX`   | per client, on by default in production only (ADR 0010)   |
-| `MD2_IMAGE`                                                                                | Compose `prod` image override (rollback)                  |
-| `MD2_UPDATE_VISUAL_BASELINES`                                                              | `1` = regenerate visual baselines                         |
+| Variable                                                                                   | Notes                                                                                                                   |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                                                                                 | `development` / `test` / `production`                                                                                   |
+| `PORT`, `DEBUG_PORT`                                                                       | host ports for Compose only; app always listens on 3000                                                                 |
+| `LOG_LEVEL`                                                                                | defaults `debug` (dev) / `info` (prod)                                                                                  |
+| `THEMES_DIR`, `ASSETS_DIR`, `DEFAULT_THEME`                                                | `./themes`, `./assets`, `default`                                                                                       |
+| `DEFAULT_FORMAT`, `ENABLED_FORMATS`                                                        | default must be in the enabled list                                                                                     |
+| `MAX_MARKDOWN_BYTES`, `MAX_CONCURRENCY`, `CONVERT_TIMEOUT_MS`, `MAX_NESTING_DEPTH`         | limits                                                                                                                  |
+| `ALLOW_REMOTE_IMAGES`, `IMAGE_ALLOWLIST`, `ALLOW_LOCAL_IMAGES`                             | image sources, off by default                                                                                           |
+| `MAX_IMAGE_BYTES`, `MAX_IMAGE_PIXELS`, `MAX_IMAGES_PER_DOCUMENT`, `IMAGE_FETCH_TIMEOUT_MS` | image limits                                                                                                            |
+| `STRICT`                                                                                   | defaults to `!production`; strict turns warnings into 422                                                               |
+| `ALLOW_RAW_HTML`                                                                           | must be `false`, startup fails otherwise                                                                                |
+| `ENABLE_PREVIEW`, `ENABLE_THEME_WATCH`, `ENABLE_SWAGGER_UI`                                | preview and watch forbidden in production                                                                               |
+| `CORS_ORIGINS`                                                                             | comma separated origins, read in production only, empty disables CORS; production must include `https://md2.dev-it.app` |
+| `TRUST_PROXY`                                                                              | proxy IPs/CIDRs/presets for `X-Forwarded-For`, empty=none                                                               |
+| `RATE_LIMIT_ENABLED`, `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX`, `RATE_LIMIT_CONVERT_MAX`   | per client, on by default in production only (ADR 0010)                                                                 |
+| `MD2_IMAGE`                                                                                | Compose `prod` image override (rollback)                                                                                |
+| `MD2_UPDATE_VISUAL_BASELINES`                                                              | `1` = regenerate visual baselines                                                                                       |
 
 External: no runtime service dependency. Docker Hub image `docker.io/lalbaanthony/md2-api`,
 production host reached over SSH, Apache2 reverse proxy in front.
