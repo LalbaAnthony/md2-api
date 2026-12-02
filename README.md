@@ -121,24 +121,25 @@ Install the hooks once with `npm run prepare`, which points `core.hooksPath` at 
 
 ## Documentation
 
-| File                                   | Contents                                                  |
-| -------------------------------------- | --------------------------------------------------------- |
-| `docs/architecture.md`                 | pipeline, layering, error handling, containers            |
-| `docs/api.md`                          | routes, request shape, headers and every error code       |
-| `docs/security.md`                     | the attack surface audit, one vector at a time            |
-| `docs/perf.md`                         | measured figures, the load test and the soak              |
-| `docs/ooxml-notes.md`                  | what the DOCX backend had to learn about WordprocessingML |
-| `docs/units.md`                        | every unit, every conversion, every trap                  |
-| `docs/adr/0001-toolchain.md`           | retained versions                                         |
-| `docs/adr/0002-branded-units.md`       | branded units and the assertion boundary                  |
-| `docs/adr/0003-lot-0-deviations.md`    | departures from the specification, with reasons           |
-| `docs/adr/0004-theme-schema-mirror.md` | why the theme schema uses readonly wrappers and codecs    |
-| `docs/adr/0005-format-registration.md` | how backends are registered, and the scope of Lot 2       |
-| `docs/adr/0008-visual-regression.md`   | the pixel comparison chain and its tolerances             |
-| `docs/adr/0009-url-versioning.md`      | the `/v1` prefix and which routes stay outside it         |
-| `docs/theming.md`                      | every theme section, its units and its refusals           |
-| `docs/formats.md`                      | the active formats, their capabilities and negotiation    |
-| `docs/adding-a-format.md`              | the six steps that add a backend                          |
+| File                                   | Contents                                                          |
+| -------------------------------------- | ----------------------------------------------------------------- |
+| `docs/development.md`                  | stack, layout, commands, enforced conventions, environment, traps |
+| `docs/architecture.md`                 | pipeline, layering, error handling, containers                    |
+| `docs/api.md`                          | routes, request shape, headers and every error code               |
+| `docs/security.md`                     | the attack surface audit, one vector at a time                    |
+| `docs/perf.md`                         | measured figures, the load test and the soak                      |
+| `docs/ooxml-notes.md`                  | what the DOCX backend had to learn about WordprocessingML         |
+| `docs/units.md`                        | every unit, every conversion, every trap                          |
+| `docs/adr/0001-toolchain.md`           | retained versions                                                 |
+| `docs/adr/0002-branded-units.md`       | branded units and the assertion boundary                          |
+| `docs/adr/0003-lot-0-deviations.md`    | departures from the specification, with reasons                   |
+| `docs/adr/0004-theme-schema-mirror.md` | why the theme schema uses readonly wrappers and codecs            |
+| `docs/adr/0005-format-registration.md` | how backends are registered, and the scope of Lot 2               |
+| `docs/adr/0008-visual-regression.md`   | the pixel comparison chain and its tolerances                     |
+| `docs/adr/0009-url-versioning.md`      | the `/v1` prefix and which routes stay outside it                 |
+| `docs/theming.md`                      | every theme section, its units and its refusals                   |
+| `docs/formats.md`                      | the active formats, their capabilities and negotiation            |
+| `docs/adding-a-format.md`              | the six steps that add a backend                                  |
 
 ## Delivery status
 
