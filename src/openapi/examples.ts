@@ -1,4 +1,5 @@
 import { API_VERSION_PREFIX } from "../constants.ts";
+import { BRAND_MARK_DATA_URI } from "./brand.ts";
 
 export const MINIMAL_MARKDOWN_EXAMPLE = "# Quarterly report\n\nRevenue grew by four percent.\n";
 
@@ -65,11 +66,13 @@ export const previewPage = (
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>md2 preview</title>
+<link rel="icon" type="image/svg+xml" href="${BRAND_MARK_DATA_URI}">
 <style>
 :root { color-scheme: light dark; --gap: 0.75rem; }
 body { font-family: system-ui, sans-serif; margin: 0; height: 100vh; display: flex; flex-direction: column; }
 header { display: flex; gap: var(--gap); align-items: center; padding: var(--gap); border-bottom: 1px solid #8884; flex-wrap: wrap; }
-h1 { font-size: 1rem; margin: 0 var(--gap) 0 0; }
+h1 { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; margin: 0 var(--gap) 0 0; }
+h1 img { display: block; }
 main { flex: 1; display: flex; min-height: 0; }
 textarea { flex: 1; border: 0; padding: var(--gap); font-family: ui-monospace, monospace; font-size: 0.9rem; resize: none; }
 aside { width: 22rem; border-left: 1px solid #8884; padding: var(--gap); overflow: auto; font-size: 0.85rem; }
@@ -81,7 +84,7 @@ pre { white-space: pre-wrap; word-break: break-word; }
 </head>
 <body>
 <header>
-<h1>md2 preview</h1>
+<h1><img src="${BRAND_MARK_DATA_URI}" alt="md2" width="24" height="24"> preview</h1>
 <label>Theme <select id="theme">${optionMarkup(themes)}</select></label>
 <label>Format <select id="format">${optionMarkup(formats)}</select></label>
 <label><input type="checkbox" id="strict"> Strict</label>

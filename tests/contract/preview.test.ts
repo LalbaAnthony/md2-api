@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { BRAND_MARK_DATA_URI } from "../../src/openapi/brand.ts";
 import { startTestServer } from "../helpers/build-test-server.ts";
 import type { FastifyInstance } from "fastify";
 
@@ -25,6 +26,17 @@ describe("GET /preview", () => {
     expect(response.headers["content-type"]).toContain("text/html");
     expect(response.body).toContain("<!doctype html>");
     expect(response.body).not.toContain('src="http');
+  });
+
+  it("carries the md2 brand mark as favicon and heading (ADR 0011)", async () => {
+    app = await startTestServer({ ENABLE_PREVIEW: "true" });
+    const response = await app.inject({ method: "GET", url: "/preview" });
+    expect(response.body).toContain(
+      `<link rel="icon" type="image/svg+xml" href="${BRAND_MARK_DATA_URI}">`,
+    );
+    expect(response.body).toContain(
+      `<h1><img src="${BRAND_MARK_DATA_URI}" alt="md2" width="24" height="24"> preview</h1>`,
+    );
   });
 
   it("offers every registered theme", async () => {

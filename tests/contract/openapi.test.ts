@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { BRAND_MARK_SVG } from "../../src/openapi/brand.ts";
+import { SWAGGER_UI_FAVICON_FILENAME } from "../../src/openapi/register.ts";
 import { startTestServer } from "../helpers/build-test-server.ts";
 import type { FastifyInstance } from "fastify";
 
@@ -78,6 +80,20 @@ describe("GET /docs", () => {
     const response = await app.inject({ method: "GET", url: "/docs/" });
     expect(response.statusCode).toBe(200);
     expect(response.body).toContain("swagger");
+  });
+
+  it("links and serves the md2 favicon (ADR 0011)", async () => {
+    app = await startTestServer();
+    const page = await app.inject({ method: "GET", url: "/docs/" });
+    expect(page.body).toContain(`/theme/${SWAGGER_UI_FAVICON_FILENAME}"`);
+    expect(page.body).not.toContain("favicon-32x32.png");
+    const favicon = await app.inject({
+      method: "GET",
+      url: `/docs/static/theme/${SWAGGER_UI_FAVICON_FILENAME}`,
+    });
+    expect(favicon.statusCode).toBe(200);
+    expect(favicon.headers["content-type"]).toBe("image/svg+xml");
+    expect(favicon.body).toBe(BRAND_MARK_SVG);
   });
 
   it("is absent in production by default", async () => {
