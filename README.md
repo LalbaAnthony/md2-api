@@ -1,6 +1,6 @@
 # md2-api
 
-HTTP service converting Markdown into styled Word documents. Rendering is driven entirely by a theme, the output format is chosen through a backend registry. Anonymous, no storage, TypeScript and Fastify.
+HTTP service converting Markdown into styled documents. Rendering is driven entirely by a theme, the output format is chosen through a backend registry. Anonymous, no storage, TypeScript and Fastify.
 
 Part of MD2, three repositories kept side by side in the same parent directory: `md2-api` (this service), `md2-front` (the browser application) and `md2-project` (the specifications). The binding specification is `../md2-project/api/specifications.md`.
 
