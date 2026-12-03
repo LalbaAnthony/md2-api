@@ -179,4 +179,4 @@ External: no runtime service dependency. Docker Hub image `docker.io/lalbaanthon
 - Changing fonts or LibreOffice in `Dockerfile.test` invalidates every visual baseline.
 - Production container is read-only, non-root, all capabilities dropped: the service must never write to disk.
 - Pre-commit hook runs the charset check and full ESLint; commit-msg hook runs the charset check on the message. Hooks are active only after `npm run prepare`.
-- Deploy: every push to `main` runs full CI, pushes `latest` + `sha-<7>` and redeploys over SSH; also monthly (2nd, 03:00 UTC). `v*` tags only retag an already deployed `sha-<commit>` image. Rollback procedure in `README.md`.
+- Deploy: every push to `main` runs full CI, pushes `latest` + `sha-<7>` and redeploys over SSH; also monthly (2nd, 03:00 UTC). `v*` tags only retag an already deployed `sha-<commit>` image. Rollback procedure in `docs/deployment.md`.
